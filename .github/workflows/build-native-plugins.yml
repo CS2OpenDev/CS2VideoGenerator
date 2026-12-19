@@ -38,7 +38,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           submodules: recursive
           fetch-depth: 1
@@ -102,7 +102,7 @@ jobs:
       - name: Cache vcpkg binary packages
         id: vcpkg-cache
         if: env.ACT != 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: /tmp/vcpkg-cache
           key: vcpkg-bin-${{ matrix.rid }}-${{ steps.vcpkg.outputs.sha }}-${{ hashFiles('plugin/Cs2VideoGenerator.Plugin.Grpc/vcpkg.json', 'plugin/Cs2VideoGenerator.Plugin.Grpc/cmake/triplets/**', 'plugin/Cs2VideoGenerator.Plugin.Grpc/cmake/toolchains/**', 'plugin/Cs2VideoGenerator.Plugin.Grpc/cmake/path-privacy.cmake', 'plugin/Cs2VideoGenerator.Plugin.Grpc/cmake/ports/**', '.gitmodules') }}
@@ -215,7 +215,7 @@ jobs:
             --allow '\.pdb$' --allow '\.lib$' --allow '\.exp$'
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: cpp-plugin-${{ matrix.rid }}
           path: artifacts/build/Cs2VideoGenerator.Plugin.GRPC/Release/bin/${{ matrix.rid }}/
