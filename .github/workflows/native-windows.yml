@@ -42,7 +42,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 1
@@ -57,7 +57,7 @@ jobs:
 
       - name: Cache vcpkg binary packages
         id: vcpkg-cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/vcpkg-cache
           key: vcpkg-bin-win-x64-msvc-${{ steps.vcpkg.outputs.sha }}-${{ hashFiles('plugin/Cs2VideoGenerator.Plugin.Grpc/vcpkg.json', 'plugin/Cs2VideoGenerator.Plugin.Grpc/cmake/triplets/**', 'plugin/Cs2VideoGenerator.Plugin.Grpc/cmake/path-privacy.cmake', 'plugin/Cs2VideoGenerator.Plugin.Grpc/cmake/ports/**', '.gitmodules') }}
@@ -72,7 +72,7 @@ jobs:
       # rebuilt from the archives.
       - name: Cache vcpkg downloads
         id: downloads-cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             plugin/Cs2VideoGenerator.Plugin.Grpc/external/vcpkg/downloads
